@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --christmas-red: #a9232d;
+  --evergreen: #123c2d;
+  --warm-gold: #e8b85c;
+  --snow-white: #f3f5f7;
+  --winter-blue: #17283d;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #08111f;
+  color: #f3f5f7;
+  overflow-x: hidden;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+* {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+@keyframes giftFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-2deg) scale(1.03);
+  }
+}
+
+@keyframes giftLidPop {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-90px) rotate(-18deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 24px rgba(232, 184, 92, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(232, 184, 92, 0.55);
+  }
+}
+
+.animate-gift-float {
+  animation: giftFloat 2.4s ease-in-out infinite;
+}
+
+.animate-gift-lid-pop {
+  animation: giftLidPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confettiBurst 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
