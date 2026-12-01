@@ -24,7 +24,6 @@ Christmas Island is an interactive 3D holiday web application created by Tervux 
 
 ```text
 Christmass-3D-Island/
-├── vercel.json                 # Zero-config Vercel build settings from repository root
 ├── web/
 │   ├── public/
 │   │   ├── draco/              # Bundled Draco WASM/JS decoders
@@ -80,9 +79,7 @@ Heavy Blender production directories (`project/`, `exports/`, `renders/`, `scree
 ### 2. Deploy on Vercel
 
 1. Sign in to Vercel and import your GitHub repository.
-2. Click **Deploy** directly:
-   - If **Root Directory** is left at the repository root (`./`), the root `vercel.json` automatically installs dependencies in `web/`, runs the build, and serves `web/out`.
-   - Alternatively, you can set **Root Directory** to `web` in Vercel Project Settings.
+2. Set **Root Directory** to `web` in the Vercel import settings and click **Deploy**.
 3. No environment variables are required. Every generated greeting link automatically uses the live Vercel domain assigned to your deployment (or any custom domain attached later).
 
 ## Organization
