@@ -35,12 +35,12 @@ export const CHRISTMAS_PLAYLIST: ChristmasTrack[] = [
   {
     id: "jingle-bells",
     title: "Jingle Bells",
-    tempoBpm: 196,
+    tempoBpm: 162,
     notes: [
       [N.E4, N.C4, 1], [N.E4, 0, 1], [N.E4, N.G3, 2],
       [N.E4, N.C4, 1], [N.E4, 0, 1], [N.E4, N.G3, 2],
       [N.E4, N.C4, 1], [N.G4, 0, 1], [N.C4, N.G3, 1.5], [N.D4, 0, 0.5],
-      [N.E4, N.C4, 2], [0, N.G3, 1],
+      [N.E4, N.C4, 3],
       [N.F4, N.A3, 1], [N.F4, 0, 1], [N.F4, N.C4, 1.5], [N.F4, 0, 0.5],
       [N.F4, N.G3, 1], [N.E4, 0, 1], [N.E4, N.C4, 1], [N.E4, 0, 0.5], [N.E4, 0, 0.5],
       [N.E4, N.D4, 1], [N.D4, 0, 1], [N.D4, N.G3, 1], [N.E4, 0, 1],
@@ -48,169 +48,114 @@ export const CHRISTMAS_PLAYLIST: ChristmasTrack[] = [
       [N.E4, N.C4, 1], [N.E4, 0, 1], [N.E4, N.G3, 2],
       [N.E4, N.C4, 1], [N.E4, 0, 1], [N.E4, N.G3, 2],
       [N.E4, N.C4, 1], [N.G4, 0, 1], [N.C4, N.G3, 1.5], [N.D4, 0, 0.5],
-      [N.E4, N.C4, 2], [0, N.G3, 1],
+      [N.E4, N.C4, 3],
       [N.F4, N.A3, 1], [N.F4, 0, 1], [N.F4, N.C4, 1.5], [N.F4, 0, 0.5],
       [N.F4, N.G3, 1], [N.E4, 0, 1], [N.E4, N.C4, 1], [N.E4, 0, 0.5], [N.E4, 0, 0.5],
       [N.G4, N.B3, 1], [N.G4, 0, 1], [N.F4, N.G3, 1], [N.D4, 0, 1],
-      [N.C4, N.G3, 3],
-    ],
-  },
-  {
-    id: "we-wish-you",
-    title: "We Wish You a Merry Christmas",
-    tempoBpm: 184,
-    notes: [
-      [N.G4, N.C4, 1],
-      [N.C5, N.E4, 1], [N.C5, 0, 0.5], [N.D5, 0, 0.5], [N.C5, N.G4, 0.5], [N.B4, 0, 0.5],
-      [N.A4, N.F4, 1], [N.A4, 0, 1], [N.A4, N.C4, 1],
-      [N.D5, N.G4, 1], [N.D5, 0, 0.5], [N.E5, 0, 0.5], [N.D5, N.B4, 0.5], [N.C5, 0, 0.5],
-      [N.B4, N.G4, 1], [N.G4, 0, 1], [N.G4, N.B3, 1],
-      [N.E5, N.C5, 1], [N.E5, 0, 0.5], [N.F5, 0, 0.5], [N.E5, N.G4, 0.5], [N.D5, 0, 0.5],
-      [N.C5, N.A4, 1], [N.A4, 0, 1], [N.G4, N.C4, 0.5], [N.G4, 0, 0.5],
-      [N.A4, N.F4, 1], [N.D5, N.G4, 1], [N.B4, N.G4, 1],
-      [N.C5, N.E4, 2], [N.G4, N.C4, 1],
-      [N.C5, N.E4, 1], [N.C5, 0, 1], [N.C5, N.G4, 1],
-      [N.B4, N.G4, 2], [N.B4, 0, 1],
-      [N.C5, N.E4, 1], [N.B4, 0, 1], [N.A4, N.F4, 1],
-      [N.G4, N.B3, 2], [N.D5, N.G4, 1],
-      [N.E5, N.C5, 1], [N.D5, 0, 0.5], [N.D5, 0, 0.5], [N.C5, N.G4, 0.5], [N.C5, 0, 0.5],
-      [N.G5, N.C5, 1], [N.G4, N.E4, 1], [N.G4, 0, 0.5], [N.G4, 0, 0.5],
-      [N.A4, N.F4, 1], [N.D5, N.G4, 1], [N.B4, N.G4, 1],
-      [N.C5, N.E4, 2.5],
-    ],
-  },
-  {
-    id: "deck-the-halls",
-    title: "Deck the Halls",
-    tempoBpm: 192,
-    notes: [
-      [N.G4, N.C4, 1.5], [N.F4, 0, 0.5], [N.E4, N.C4, 1], [N.D4, 0, 1],
-      [N.C4, N.G3, 1], [N.D4, 0, 1], [N.E4, N.C4, 1], [N.C4, 0, 1],
-      [N.D4, N.G3, 0.5], [N.E4, 0, 0.5], [N.F4, N.A3, 0.5], [N.D4, 0, 0.5],
-      [N.E4, N.C4, 1.5], [N.D4, 0, 0.5], [N.C4, N.G3, 1], [N.B3, 0, 1],
-      [N.C4, N.G3, 2.5], [N.R, 0, 0.5],
-      [N.G4, N.C4, 1.5], [N.F4, 0, 0.5], [N.E4, N.C4, 1], [N.D4, 0, 1],
-      [N.C4, N.G3, 1], [N.D4, 0, 1], [N.E4, N.C4, 1], [N.C4, 0, 1],
-      [N.D4, N.G3, 0.5], [N.E4, 0, 0.5], [N.F4, N.A3, 0.5], [N.D4, 0, 0.5],
-      [N.E4, N.C4, 1.5], [N.D4, 0, 0.5], [N.C4, N.G3, 1], [N.B3, 0, 1],
-      [N.C4, N.G3, 2.5],
-    ],
-  },
-  {
-    id: "silent-night",
-    title: "Silent Night",
-    tempoBpm: 146,
-    notes: [
-      [N.G4, N.C4, 1.5], [N.A4, 0, 0.5], [N.G4, N.E4, 1],
-      [N.E4, N.C4, 2.5],
-      [N.G4, N.C4, 1.5], [N.A4, 0, 0.5], [N.G4, N.E4, 1],
-      [N.E4, N.C4, 2.5],
-      [N.D5, N.G4, 2], [N.D5, 0, 1],
-      [N.B4, N.G4, 2.5],
-      [N.C5, N.E4, 2], [N.C5, 0, 1],
-      [N.G4, N.C4, 2.5],
-      [N.A4, N.F4, 2], [N.A4, 0, 1],
-      [N.C5, N.F4, 1.5], [N.B4, 0, 0.5], [N.A4, N.C4, 1],
-      [N.G4, N.E4, 1.5], [N.A4, 0, 0.5], [N.G4, N.C4, 1],
-      [N.E4, N.C4, 2.5],
-      [N.D5, N.G4, 2], [N.D5, 0, 1],
-      [N.F5, N.B4, 1.5], [N.D5, 0, 0.5], [N.B4, N.G4, 1],
-      [N.C5, N.E4, 2.5],
-      [N.E5, N.G4, 2.5],
-      [N.C5, N.E4, 1], [N.G4, N.C4, 1], [N.E4, 0, 1],
-      [N.G4, N.B3, 1.5], [N.F4, 0, 0.5], [N.D4, N.G3, 1],
-      [N.C4, N.G3, 3],
+      [N.C4, N.G3, 3.5],
     ],
   },
 ];
 
-type TrackListener = (track: ChristmasTrack, isPlaying: boolean) => void;
+type TrackListener = (track: ChristmasTrack, isSoundOn: boolean) => void;
 
 class ChristmasAudioEngine {
   private ctx: AudioContext | null = null;
   private timer: number | null = null;
-  private playing = false;
-  private userMuted = false;
+  private running = false;
+  private userMuted = false; // Sound is ON by default!
   private trackIndex = 0;
   private noteIndex = 0;
   private listeners = new Set<TrackListener>();
 
   public subscribe(fn: TrackListener): () => void {
     this.listeners.add(fn);
-    fn(this.getCurrentTrack(), this.playing);
+    fn(this.getCurrentTrack(), !this.userMuted);
     return () => this.listeners.delete(fn);
   }
 
   private emit(): void {
     const track = this.getCurrentTrack();
-    this.listeners.forEach((fn) => fn(track, this.playing));
+    this.listeners.forEach((fn) => fn(track, !this.userMuted));
   }
 
   public getCurrentTrack(): ChristmasTrack {
     return CHRISTMAS_PLAYLIST[this.trackIndex % CHRISTMAS_PLAYLIST.length];
   }
 
-  public isPlaying(): boolean {
-    return this.playing;
+  public isSoundOn(): boolean {
+    return !this.userMuted;
+  }
+
+  public isAudible(): boolean {
+    return this.running && this.ctx?.state === "running";
   }
 
   public isUserMuted(): boolean {
     return this.userMuted;
   }
 
-  public async tryAutoplay(): Promise<boolean> {
-    if (this.userMuted || this.playing) return this.playing;
-    if (typeof window === "undefined") return false;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return false;
-
+  private ensureContext(): AudioContext | null {
+    if (typeof window === "undefined") return null;
     if (!this.ctx) {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
     }
+    return this.ctx;
+  }
+
+  public async tryAutoplay(): Promise<boolean> {
+    if (this.userMuted) return false;
+    if (this.isAudible()) return true;
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+
     try {
-      if (this.ctx.state === "suspended") {
-        await this.ctx.resume();
+      if (ctx.state === "suspended") {
+        await ctx.resume();
       }
-      if (this.ctx.state === "running") {
-        this.playing = true;
+      if ((ctx.state as string) === "running") {
+        if (!this.running) {
+          this.running = true;
+          this.scheduleNext();
+        }
         this.emit();
-        this.scheduleNext();
         return true;
       }
     } catch {
-      // Autoplay blocked until first user gesture
+      // Browser waits for first tap/click gesture
     }
     return false;
   }
 
   public start(): void {
     this.userMuted = false;
-    if (typeof window === "undefined") return;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return;
+    this.emit();
+    const ctx = this.ensureContext();
+    if (!ctx) return;
 
-    if (!this.ctx) {
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === "suspended") {
-      void this.ctx.resume();
-    }
-    if (!this.playing) {
-      this.playing = true;
-      this.emit();
-      this.scheduleNext();
+    const beginPlayback = () => {
+      if (this.userMuted) return;
+      if ((ctx.state as string) === "running" && !this.running) {
+        this.running = true;
+        this.scheduleNext();
+      }
+    };
+
+    if (ctx.state === "suspended") {
+      void ctx.resume().then(beginPlayback).catch(() => {});
+    } else {
+      beginPlayback();
     }
   }
 
   public stop(): void {
     this.userMuted = true;
-    this.playing = false;
+    this.running = false;
     if (this.timer !== null) {
       window.clearTimeout(this.timer);
       this.timer = null;
@@ -218,30 +163,26 @@ class ChristmasAudioEngine {
     this.emit();
   }
 
-  public nextTrack(): void {
-    this.trackIndex = (this.trackIndex + 1) % CHRISTMAS_PLAYLIST.length;
-    this.noteIndex = 0;
-    if (this.timer !== null) {
-      window.clearTimeout(this.timer);
-      this.timer = null;
-    }
-    if (!this.playing) {
+  public toggle(): void {
+    if (this.userMuted) {
+      this.start();
+    } else if (!this.isAudible()) {
+      // Sound is default ON, but mobile browser hadn't unlocked AudioContext yet -> unlock now!
       this.start();
     } else {
-      this.emit();
-      this.scheduleNext();
+      this.stop();
     }
   }
 
   private scheduleNext(): void {
-    if (!this.playing || !this.ctx) return;
+    if (!this.running || this.userMuted || !this.ctx || this.ctx.state !== "running") {
+      this.running = false;
+      return;
+    }
     const track = this.getCurrentTrack();
     if (this.noteIndex >= track.notes.length) {
-      // Snappy transition to next Christmas beat!
-      this.trackIndex = (this.trackIndex + 1) % CHRISTMAS_PLAYLIST.length;
       this.noteIndex = 0;
-      this.emit();
-      this.timer = window.setTimeout(() => this.scheduleNext(), 320);
+      this.timer = window.setTimeout(() => this.scheduleNext(), 460);
       return;
     }
 
@@ -250,11 +191,11 @@ class ChristmasAudioEngine {
     const dur = beats * secPerBeat;
 
     if (melody > 0) {
-      this.playTone(melody * 2, dur, 0.068, "sine");
-      this.playTone(melody * 4, dur * 0.65, 0.022, "triangle"); // crisp bell shimmer
+      this.playTone(melody * 2, dur, 0.065, "sine");
+      this.playTone(melody * 4, dur * 0.65, 0.02, "triangle");
     }
     if (harmony > 0) {
-      this.playTone(harmony, dur * 1.25, 0.038, "triangle"); // warm bouncy chord pad
+      this.playTone(harmony, dur * 1.25, 0.036, "triangle");
     }
 
     this.noteIndex++;

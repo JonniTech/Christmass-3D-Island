@@ -18,8 +18,11 @@ export function CameraController() {
   const cameraTransitionId = useAppStore((s) => s.cameraTransitionId);
 
   const isTransitioning = useRef(false);
+  const orbitAngleRef = useRef(0);
+  const prevModeRef = useRef(mode);
   const desiredPos = useRef(new THREE.Vector3(...cameraTargetPos));
   const desiredTarget = useRef(new THREE.Vector3(...cameraLookAt));
+  const landingLookAt = useRef(new THREE.Vector3(1, 6, 0));
 
   // Keep FOV responsive so portrait phone screens frame the whole island cleanly
   useEffect(() => {
@@ -29,6 +32,15 @@ export function CameraController() {
       persp.updateProjectionMatrix();
     }
   }, [camera, isMobile]);
+
+  // Sync OrbitControls target cleanly when switching out of landing auto-orbit into manual 3D explore
+  useEffect(() => {
+    if (prevModeRef.current === "landing" && mode !== "landing" && controlsRef.current) {
+      controlsRef.current.target.set(1, isMobile ? 6.5 : 5.5, 0);
+      controlsRef.current.update();
+    }
+    prevModeRef.current = mode;
+  }, [mode, isMobile]);
 
   useEffect(() => {
     const tgt = new THREE.Vector3(...cameraLookAt);
@@ -46,26 +58,32 @@ export function CameraController() {
     isTransitioning.current = true;
   }, [cameraTargetPos, cameraLookAt, cameraTransitionId, isMobile]);
 
-  useFrame((state, delta) => {
-    const controls = controlsRef.current;
-    if (!controls) return;
+  useFrame((_, delta) => {
+    // Clamp delta so even if a background tab or GC pause occurs, the camera NEVER jumps or stutters!
+    const safeDelta = Math.min(delta, 0.05);
 
-    // Gentle cinematic orbit on landing screen (auto zoomed-out on mobile!)
+    // Silky-smooth 60 FPS landing orbit (bypasses OrbitControls damping conflicts completely!)
     if (mode === "landing") {
-      const t = state.clock.elapsedTime * 0.12;
+      orbitAngleRef.current += safeDelta * 0.14;
+      const t = orbitAngleRef.current;
       const radius = isMobile ? 84 : 56;
       const baseY = isMobile ? 33 : 24;
-      camera.position.x = Math.sin(t) * radius + 2;
-      camera.position.z = Math.cos(t) * radius;
-      camera.position.y = baseY + Math.sin(t * 0.5) * 3;
-      controls.target.set(1, isMobile ? 6.5 : 5.5, 0);
-      controls.update();
+      camera.position.set(
+        Math.sin(t) * radius + 2,
+        baseY + Math.sin(t * 0.5) * 2.5,
+        Math.cos(t) * radius
+      );
+      landingLookAt.current.set(1, isMobile ? 6.5 : 5.5, 0);
+      camera.lookAt(landingLookAt.current);
       return;
     }
 
+    const controls = controlsRef.current;
+    if (!controls) return;
+
     // Smooth transition to chosen preset
     if (isTransitioning.current) {
-      const step = Math.min(1, delta * 3.5);
+      const step = Math.min(1, safeDelta * 3.5);
       camera.position.lerp(desiredPos.current, step);
       controls.target.lerp(desiredTarget.current, step);
       controls.update();
@@ -83,10 +101,10 @@ export function CameraController() {
     <OrbitControls
       ref={controlsRef}
       makeDefault
-      enableDamping
-      dampingFactor={0.09}
-      rotateSpeed={0.95}
-      zoomSpeed={1.15}
+      enableDamping={mode !== "landing"}
+      dampingFactor={0.07}
+      rotateSpeed={isMobile ? 0.8 : 0.95}
+      zoomSpeed={1.1}
       enabled={mode !== "landing"}
       minDistance={isMobile ? 14 : 10}
       maxDistance={isMobile ? 135 : 95}

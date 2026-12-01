@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { SITE_CONFIG } from "@/config/site";
@@ -9,6 +9,7 @@ import { useAppStore } from "@/store/useAppStore";
 
 export function ChristmasIslandModel() {
   const { scene } = useGLTF(SITE_CONFIG.modelPath, "/draco/");
+  const { gl, camera } = useThree();
   const setSceneLoaded = useAppStore((s) => s.setSceneLoaded);
   const reindeerRefs = useRef<THREE.Object3D[]>([]);
   const warmLightsRef = useRef<THREE.MeshStandardMaterial[]>([]);
@@ -56,6 +57,8 @@ export function ChristmasIslandModel() {
         const isOcean = mesh.name.includes("Ocean") || mesh.name.includes("Foam");
         mesh.castShadow = !isOcean;
         mesh.receiveShadow = true;
+        // Prevent mid-orbit GPU upload hitches when back-of-island meshes rotate into view!
+        mesh.frustumCulled = false;
 
         if (mesh.name.includes("TERRAIN_Ocean")) {
           oceanRef.current = mesh;
@@ -163,8 +166,15 @@ export function ChristmasIslandModel() {
       }
     });
 
+    // Pre-compile all shaders & upload textures before hiding loading screen so 360° orbit never stutters!
+    try {
+      gl.compile(scene, camera);
+    } catch {
+      // Safe fallback
+    }
+
     setSceneLoaded(true);
-  }, [scene, setSceneLoaded]);
+  }, [scene, gl, camera, setSceneLoaded]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;

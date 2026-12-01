@@ -48,10 +48,14 @@ class ModelErrorBoundary extends Component<
 
 export function IslandCanvas() {
   const [webglOk, setWebglOk] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    onResize();
+    window.addEventListener("resize", onResize, { passive: true });
     try {
       const c = document.createElement("canvas");
       const gl =
@@ -62,6 +66,7 @@ export function IslandCanvas() {
     } catch {
       setWebglOk(false);
     }
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   if (!webglOk) {
@@ -83,14 +88,14 @@ export function IslandCanvas() {
   return (
     <div className="fixed inset-0 h-full w-full bg-[#08111f]">
       <Canvas
-        shadows
-        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+        shadows={!isMobile}
+        dpr={isMobile ? 1 : [1, 1.5]}
         camera={{ position: [42, 26, 48], fov: 44, near: 0.1, far: 420 }}
         gl={{
-          antialias: true,
+          antialias: !isMobile,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 0.94,
+          toneMappingExposure: 0.96,
         }}
       >
         <color attach="background" args={["#0a192f"]} />
@@ -100,7 +105,7 @@ export function IslandCanvas() {
         <Stars
           radius={145}
           depth={65}
-          count={isMobile ? 1400 : 3800}
+          count={isMobile ? 850 : 3500}
           factor={4.2}
           saturation={0.25}
           fade
@@ -108,12 +113,12 @@ export function IslandCanvas() {
         />
         <WinterMoon />
 
-        {/* Cinematic Moonlit Night + Warm Mansion Accent Lighting */}
-        <ambientLight intensity={0.22} color="#7aa8e8" />
-        <hemisphereLight args={["#6e98dc", "#111c2b", 0.34]} />
+        {/* Cinematic Moonlit Night + Warm Mansion Accent Lighting (GPU-lightweight on mobile!) */}
+        <ambientLight intensity={isMobile ? 0.36 : 0.22} color="#7aa8e8" />
+        <hemisphereLight args={["#6e98dc", "#111c2b", isMobile ? 0.48 : 0.34]} />
         <directionalLight
           position={[-35, 48, -40]}
-          intensity={0.95}
+          intensity={isMobile ? 1.08 : 0.95}
           color="#bed8ff"
           castShadow={!isMobile}
           shadow-mapSize={[1024, 1024]}
@@ -125,51 +130,54 @@ export function IslandCanvas() {
           shadow-camera-near={5}
           shadow-camera-far={160}
         />
-        {/* Warm Festive Golden Spill on Mansion Front & Grand Tree */}
-        <pointLight
-          position={[0, 7.5, 10.5]}
-          color="#ffcc6e"
-          intensity={14}
-          distance={26}
-          decay={2}
-        />
-        <pointLight
-          position={[0, 6.2, 5.2]}
-          color="#ffb84d"
-          intensity={12}
-          distance={22}
-          decay={2}
-        />
-        <pointLight
-          position={[11.5, 5.5, 12.5]}
-          color="#ffd27d"
-          intensity={8}
-          distance={18}
-          decay={2}
-        />
 
-        {/* Moonlit Ocean Rim Lights so the sea around the island shimmers with winter blue reflections! */}
+        {/* Single warm focal pointLight on mobile (vs 7 dynamic lights on desktop) for 60 FPS mobile GPU smoothness! */}
         <pointLight
-          position={[0, 14, 42]}
-          color="#38bdf8"
-          intensity={26}
-          distance={68}
-          decay={1.6}
+          position={[0, 7.5, 8.5]}
+          color="#ffcc6e"
+          intensity={isMobile ? 18 : 14}
+          distance={28}
+          decay={2}
         />
-        <pointLight
-          position={[-38, 14, -10]}
-          color="#38bdf8"
-          intensity={20}
-          distance={62}
-          decay={1.6}
-        />
-        <pointLight
-          position={[38, 14, -10]}
-          color="#38bdf8"
-          intensity={20}
-          distance={62}
-          decay={1.6}
-        />
+        {!isMobile && (
+          <>
+            <pointLight
+              position={[0, 6.2, 5.2]}
+              color="#ffb84d"
+              intensity={12}
+              distance={22}
+              decay={2}
+            />
+            <pointLight
+              position={[11.5, 5.5, 12.5]}
+              color="#ffd27d"
+              intensity={8}
+              distance={18}
+              decay={2}
+            />
+            <pointLight
+              position={[0, 14, 42]}
+              color="#38bdf8"
+              intensity={26}
+              distance={68}
+              decay={1.6}
+            />
+            <pointLight
+              position={[-38, 14, -10]}
+              color="#38bdf8"
+              intensity={20}
+              distance={62}
+              decay={1.6}
+            />
+            <pointLight
+              position={[38, 14, -10]}
+              color="#38bdf8"
+              intensity={20}
+              distance={62}
+              decay={1.6}
+            />
+          </>
+        )}
 
         {/* 100% Local GPU Environment Lighting (frames={1} renders cubemap ONCE, never 6x per frame!) */}
         <Environment frames={1} resolution={32} environmentIntensity={0.5}>
@@ -197,9 +205,9 @@ export function IslandCanvas() {
           <MansionFestiveLights />
           <ChristmasSantaHats />
           <FestiveSkyBalloons />
-          <Snowfall count={isMobile ? 1200 : 3200} />
-          <ChimneySmoke />
-          <FireplaceLight />
+          <Snowfall count={isMobile ? 420 : 2800} />
+          {!isMobile && <ChimneySmoke />}
+          {!isMobile && <FireplaceLight />}
         </Suspense>
 
         <CameraController />

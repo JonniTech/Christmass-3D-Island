@@ -62,7 +62,7 @@ export function QuickWishCard() {
   };
 
   return (
-    <div className="pointer-events-auto relative w-full max-w-[360px] overflow-hidden rounded-2xl border-2 border-[#E60023] bg-gradient-to-b from-[#09321C]/92 to-[#051C10]/94 text-center text-white shadow-2xl backdrop-blur-md sm:max-w-md sm:rounded-3xl">
+    <div className="pointer-events-auto relative w-full max-w-[360px] overflow-hidden rounded-2xl border-2 border-[#E60023] bg-gradient-to-b from-[#09321C]/95 to-[#051C10]/96 text-center text-white shadow-2xl sm:max-w-md sm:rounded-3xl sm:backdrop-blur-md">
       {/* Vibrant Real Christmas Red Top Ribbon */}
       <div className="bg-gradient-to-r from-[#B8001C] via-[#E60023] to-[#B8001C] px-4 py-2 sm:px-5 sm:py-2.5">
         <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white sm:text-[11px]">

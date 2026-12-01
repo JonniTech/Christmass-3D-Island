@@ -82,8 +82,9 @@ export function Snowfall({ count = 3200 }: SnowfallProps) {
     return { pos, spd, phase };
   }, [farCount]);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
+    const dtScale = Math.min(delta, 0.05) * 60;
     const animateLayer = (
       ref: React.RefObject<THREE.Points | null>,
       data: { pos: Float32Array; spd: Float32Array; phase: Float32Array },
@@ -97,9 +98,9 @@ export function Snowfall({ count = 3200 }: SnowfallProps) {
       const arr = attr.array as Float32Array;
       for (let i = 0; i < n; i++) {
         const idx = i * 3;
-        arr[idx + 1] -= data.spd[i];
-        arr[idx] += Math.sin(t * 0.75 + data.phase[i]) * sway;
-        arr[idx + 2] += Math.cos(t * 0.55 + data.phase[i]) * (sway * 0.7);
+        arr[idx + 1] -= data.spd[i] * dtScale;
+        arr[idx] += Math.sin(t * 0.75 + data.phase[i]) * sway * dtScale;
+        arr[idx + 2] += Math.cos(t * 0.55 + data.phase[i]) * (sway * 0.7) * dtScale;
         if (arr[idx + 1] < 0.4) {
           arr[idx + 1] = maxY;
         }
@@ -287,7 +288,11 @@ const BLINK_CHANNELS = [
 
 export function MansionFestiveLights() {
   const meshRefs = useRef<Array<THREE.InstancedMesh | null>>([]);
-  const matRefs = useRef<Array<THREE.MeshStandardMaterial | null>>([]);
+  const matRefs = useRef<Array<THREE.MeshBasicMaterial | null>>([]);
+  const baseColors = useMemo(
+    () => BLINK_CHANNELS.map((c) => new THREE.Color(c.color)),
+    []
+  );
 
   const channelPoints = useMemo(() => {
     const groups: Array<Array<[number, number, number]>> = [[], [], [], []];
@@ -358,9 +363,9 @@ export function MansionFestiveLights() {
     BLINK_CHANNELS.forEach((ch, idx) => {
       const mat = matRefs.current[idx];
       if (!mat) return;
-      // Alternating wave: smoothly blinks bright then dims in turns!
       const wave = Math.max(0, Math.sin(t * 3.4 + ch.phase));
-      mat.emissiveIntensity = 0.3 + Math.pow(wave, 1.5) * 3.8;
+      const mult = 0.35 + Math.pow(wave, 1.5) * 2.2;
+      mat.color.copy(baseColors[idx]).multiplyScalar(mult);
     });
   });
 
@@ -375,14 +380,12 @@ export function MansionFestiveLights() {
           args={[undefined, undefined, channelPoints[idx].length]}
           frustumCulled={false}
         >
-          <sphereGeometry args={[0.12, 8, 8]} />
-          <meshStandardMaterial
+          <sphereGeometry args={[0.12, 6, 6]} />
+          <meshBasicMaterial
             ref={(el) => {
               matRefs.current[idx] = el;
             }}
             color={ch.color}
-            emissive={ch.color}
-            emissiveIntensity={2.5}
             toneMapped={false}
           />
         </instancedMesh>
@@ -626,13 +629,8 @@ export function FestiveSkyBalloons() {
         args={[undefined, undefined, lanternSeeds.length]}
         frustumCulled={false}
       >
-        <cylinderGeometry args={[0.6, 0.42, 1.1, 10]} />
-        <meshStandardMaterial
-          color="#ffb703"
-          emissive="#ff8800"
-          emissiveIntensity={2.8}
-          toneMapped={false}
-        />
+        <cylinderGeometry args={[0.6, 0.42, 1.1, 8]} />
+        <meshBasicMaterial color="#ffae19" toneMapped={false} />
       </instancedMesh>
     </group>
   );

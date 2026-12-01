@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import {
   Compass,
   Gift,
-  Music,
-  SkipForward,
   TreePine,
   Users,
   Volume2,
@@ -20,43 +18,50 @@ export function TopNav() {
   const setMode = useAppStore((s) => s.setMode);
   const setCommunityModalOpen = useAppStore((s) => s.setCommunityModalOpen);
 
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [currentTrack, setCurrentTrack] = useState<ChristmasTrack>(
     christmasAudio.getCurrentTrack()
   );
 
   useEffect(() => {
-    const unsub = christmasAudio.subscribe((track, playing) => {
+    const unsub = christmasAudio.subscribe((track, soundOn) => {
       setCurrentTrack(track);
-      setIsPlaying(playing);
+      setIsPlaying(soundOn);
     });
 
-    void christmasAudio.tryAutoplay().then((started) => {
-      if (started) return;
-      const unlock = () => {
-        if (!christmasAudio.isUserMuted() && !christmasAudio.isPlaying()) {
-          christmasAudio.start();
+    const events = ["click", "touchend", "pointerup", "keydown"] as const;
+    const removeAll = () => {
+      events.forEach((ev) => window.removeEventListener(ev, unlock));
+    };
+
+    const unlock = () => {
+      if (christmasAudio.isUserMuted()) {
+        removeAll();
+        return;
+      }
+      void christmasAudio.tryAutoplay().then((audible) => {
+        if (audible) {
+          removeAll();
         }
-        window.removeEventListener("pointerdown", unlock);
-        window.removeEventListener("keydown", unlock);
-        window.removeEventListener("touchstart", unlock);
-      };
-      window.addEventListener("pointerdown", unlock, { passive: true });
-      window.addEventListener("keydown", unlock, { passive: true });
-      window.addEventListener("touchstart", unlock, { passive: true });
+      });
+    };
+
+    void christmasAudio.tryAutoplay().then((audible) => {
+      if (!audible) {
+        events.forEach((ev) =>
+          window.addEventListener(ev, unlock, { passive: true })
+        );
+      }
     });
 
     return () => {
       unsub();
+      removeAll();
     };
   }, []);
 
   const handleToggleSound = () => {
-    if (isPlaying) {
-      christmasAudio.stop();
-    } else {
-      christmasAudio.start();
-    }
+    christmasAudio.toggle();
   };
 
   return (
@@ -65,7 +70,7 @@ export function TopNav() {
       <button
         type="button"
         onClick={() => setMode("landing")}
-        className="pointer-events-auto flex items-center gap-1.5 rounded-full border-2 border-[#E60023] bg-[#082917]/92 px-2.5 py-1.5 text-white shadow-lg backdrop-blur-md transition hover:border-[#FFD700] sm:gap-2 sm:px-4 sm:py-2"
+        className="pointer-events-auto flex items-center gap-1.5 rounded-full border-2 border-[#E60023] bg-[#082917]/95 px-2.5 py-1.5 text-white shadow-lg sm:gap-2 sm:px-4 sm:py-2 sm:backdrop-blur-md transition hover:border-[#FFD700]"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E60023] text-white sm:h-6 sm:w-6">
           <TreePine className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -76,7 +81,7 @@ export function TopNav() {
       </button>
 
       {/* Top-Right Action Pills */}
-      <nav className="pointer-events-auto flex items-center gap-1 rounded-full border-2 border-[#00A83F]/75 bg-[#082917]/92 p-1 text-[11px] font-bold text-white shadow-lg backdrop-blur-md sm:gap-1.5 sm:text-xs">
+      <nav className="pointer-events-auto flex items-center gap-1 rounded-full border-2 border-[#00A83F]/75 bg-[#082917]/95 p-1 text-[11px] font-bold text-white shadow-lg sm:gap-1.5 sm:text-xs sm:backdrop-blur-md">
         {mode === "explore" ? (
           <button
             type="button"
@@ -107,43 +112,27 @@ export function TopNav() {
           <span className="hidden sm:inline">Group / Channel</span>
         </button>
 
-        {/* Christmas Music Player */}
-        <div className="flex items-center gap-0.5 rounded-full border border-[#FFD700]/55 bg-[#051c10] px-1.5 py-0.5">
-          <button
-            type="button"
-            onClick={handleToggleSound}
-            aria-label={isPlaying ? "Zima Muziki" : "Washa Muziki"}
-            title={isPlaying ? `Inacheza: ${currentTrack.title}` : "Washa Muziki"}
-            className={`flex items-center gap-1.5 rounded-full px-2 py-1 transition ${
-              isPlaying
-                ? "bg-[#FFD700] text-[#051c10]"
-                : "text-white hover:bg-white/10"
-            }`}
-          >
-            {isPlaying ? (
-              <Volume2 className="h-3.5 w-3.5" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden max-w-[110px] truncate text-[11px] lg:inline">
-              {isPlaying ? currentTrack.title : "Muziki"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => christmasAudio.nextTrack()}
-            aria-label="Badili Wimbo"
-            title="Badili Wimbo"
-            className="flex items-center justify-center rounded-full p-1 text-[#FFD700] transition hover:bg-white/10"
-          >
-            {isPlaying ? (
-              <SkipForward className="h-3.5 w-3.5" />
-            ) : (
-              <Music className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
+        {/* Christmas Music Toggle (Jingle Bells) */}
+        <button
+          type="button"
+          onClick={handleToggleSound}
+          aria-label={isPlaying ? "Zima Muziki" : "Washa Muziki"}
+          title={isPlaying ? `Inacheza: ${currentTrack.title}` : "Washa Muziki"}
+          className={`flex items-center gap-1.5 rounded-full border border-[#FFD700]/55 px-2.5 py-1 transition sm:px-3 sm:py-1.5 ${
+            isPlaying
+              ? "bg-[#FFD700] text-[#051c10]"
+              : "bg-[#051c10] text-white hover:bg-white/10"
+          }`}
+        >
+          {isPlaying ? (
+            <Volume2 className="h-3.5 w-3.5" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5" />
+          )}
+          <span className="hidden max-w-[110px] truncate text-[11px] lg:inline">
+            {isPlaying ? currentTrack.title : "Muziki"}
+          </span>
+        </button>
       </nav>
     </header>
   );

@@ -114,6 +114,7 @@ export default function BalloonBackground() {
       wobbleSpeed = 0;
       popped = false;
       colorSet = colors[0];
+      grad: CanvasGradient | null = null;
       tailMidY = 0;
       tailEndY = 0;
       tailVelMid = 0;
@@ -135,6 +136,20 @@ export default function BalloonBackground() {
           : -this.r - 140 - Math.random() * 120;
 
         this.colorSet = colors[Math.floor(Math.random() * colors.length)];
+        if (ctx) {
+          const g = ctx.createRadialGradient(
+            -this.r * 0.3,
+            -this.r * 0.5,
+            this.r * 0.1,
+            0,
+            0,
+            this.r * 1.5
+          );
+          g.addColorStop(0, this.colorSet.light);
+          g.addColorStop(0.45, this.colorSet.base);
+          g.addColorStop(1, this.colorSet.dark);
+          this.grad = g;
+        }
         this.speed = Math.random() * 0.9 + 0.4;
         this.wobbleSpeed = Math.random() * 0.02 + 0.01;
         this.angle = Math.random() * Math.PI * 2;
@@ -232,18 +247,7 @@ export default function BalloonBackground() {
         this.drawString();
         this.drawBalloonPath(this.r);
 
-        const grad = ctx.createRadialGradient(
-          -this.r * 0.3,
-          -this.r * 0.5,
-          this.r * 0.1,
-          0,
-          0,
-          this.r * 1.5
-        );
-        grad.addColorStop(0, this.colorSet.light);
-        grad.addColorStop(0.45, this.colorSet.base);
-        grad.addColorStop(1, this.colorSet.dark);
-        ctx.fillStyle = grad;
+        ctx.fillStyle = this.grad || this.colorSet.base;
         ctx.globalAlpha = 0.97;
         ctx.fill();
 
@@ -252,11 +256,21 @@ export default function BalloonBackground() {
     }
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      if (
+        isSmallScreen &&
+        balloons.length > 0 &&
+        Math.abs(window.innerWidth - cssWidth) < 10
+      ) {
+        cssHeight = window.innerHeight;
+        canvas.height = cssHeight;
+        canvas.style.height = `${cssHeight}px`;
+        return;
+      }
+      const dpr = isSmallScreen ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       cssWidth = window.innerWidth;
       cssHeight = window.innerHeight;
-      canvas.width = cssWidth * dpr;
-      canvas.height = cssHeight * dpr;
+      canvas.width = Math.floor(cssWidth * dpr);
+      canvas.height = Math.floor(cssHeight * dpr);
       canvas.style.width = `${cssWidth}px`;
       canvas.style.height = `${cssHeight}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -270,13 +284,19 @@ export default function BalloonBackground() {
     const animate = () => {
       ctx.clearRect(0, 0, cssWidth, cssHeight);
 
-      particles = particles.filter((p) => p.opacity > 0);
-      particles.forEach((p) => {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
         p.update();
-        p.draw();
-      });
+        if (p.opacity <= 0) {
+          particles.splice(i, 1);
+        } else {
+          p.draw();
+        }
+      }
 
-      balloons.forEach((b) => b.update());
+      for (let i = 0; i < balloons.length; i++) {
+        balloons[i].update();
+      }
 
       animId = window.requestAnimationFrame(animate);
     };

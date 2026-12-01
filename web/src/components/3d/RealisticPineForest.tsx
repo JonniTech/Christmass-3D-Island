@@ -140,7 +140,11 @@ export function RealisticPineForest() {
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const frondRef = useRef<THREE.InstancedMesh>(null);
   const lightRefs = useRef<Array<THREE.InstancedMesh | null>>([]);
-  const lightMatRefs = useRef<Array<THREE.MeshStandardMaterial | null>>([]);
+  const lightMatRefs = useRef<Array<THREE.MeshBasicMaterial | null>>([]);
+  const baseColors = useMemo(
+    () => TREE_LIGHT_CHANNELS.map((c) => new THREE.Color(c.color)),
+    []
+  );
   const starsRef = useRef<THREE.InstancedMesh>(null);
 
   const { trunkMatrices, frondMatrices, lightChannels, starMatrices } = useMemo(() => {
@@ -257,9 +261,9 @@ export function RealisticPineForest() {
     TREE_LIGHT_CHANNELS.forEach((ch, idx) => {
       const mat = lightMatRefs.current[idx];
       if (!mat) return;
-      // Alternating chase blink across Gold -> Red -> Green -> Blue!
       const wave = Math.max(0, Math.sin(t * 3.6 + ch.phase));
-      mat.emissiveIntensity = 0.25 + Math.pow(wave, 1.5) * 3.8;
+      const mult = 0.35 + Math.pow(wave, 1.5) * 2.2;
+      mat.color.copy(baseColors[idx]).multiplyScalar(mult);
     });
   });
 
@@ -268,8 +272,7 @@ export function RealisticPineForest() {
       <instancedMesh
         ref={trunkRef}
         args={[undefined, undefined, trunkMatrices.length]}
-        castShadow
-        receiveShadow
+        frustumCulled={false}
       >
         <cylinderGeometry args={[0.08, 0.32, 1, 7]} />
         <meshStandardMaterial color="#4a3121" roughness={0.92} />
@@ -278,21 +281,19 @@ export function RealisticPineForest() {
       <instancedMesh
         ref={frondRef}
         args={[undefined, undefined, frondMatrices.length]}
-        castShadow
-        receiveShadow
+        frustumCulled={false}
       >
         <planeGeometry args={[1, 1]} />
         <meshStandardMaterial
           map={snowyLeafTex}
-          alphaTest={0.32}
-          transparent
+          alphaTest={0.36}
           side={THREE.DoubleSide}
           roughness={0.78}
           metalness={0.02}
         />
       </instancedMesh>
 
-      {/* 4 Alternating Multicolor Blinking Light Channels across ALL 23 trees */}
+      {/* 4 Alternating Multicolor Blinking Light Channels across ALL 23 trees (GPU-lightweight MeshBasicMaterial) */}
       {TREE_LIGHT_CHANNELS.map((ch, idx) => (
         <instancedMesh
           key={ch.color}
@@ -300,15 +301,14 @@ export function RealisticPineForest() {
             lightRefs.current[idx] = el;
           }}
           args={[undefined, undefined, lightChannels[idx].length]}
+          frustumCulled={false}
         >
-          <sphereGeometry args={[1, 8, 8]} />
-          <meshStandardMaterial
+          <sphereGeometry args={[1, 6, 6]} />
+          <meshBasicMaterial
             ref={(el) => {
               lightMatRefs.current[idx] = el;
             }}
             color={ch.color}
-            emissive={ch.color}
-            emissiveIntensity={2.6}
             toneMapped={false}
           />
         </instancedMesh>
@@ -317,16 +317,10 @@ export function RealisticPineForest() {
       <instancedMesh
         ref={starsRef}
         args={[undefined, undefined, starMatrices.length]}
+        frustumCulled={false}
       >
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial
-          color="#ffe066"
-          emissive="#ffbe33"
-          emissiveIntensity={3.2}
-          roughness={0.15}
-          metalness={0.8}
-          toneMapped={false}
-        />
+        <meshBasicMaterial color="#ffe066" toneMapped={false} />
       </instancedMesh>
     </group>
   );

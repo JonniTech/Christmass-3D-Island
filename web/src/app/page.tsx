@@ -69,7 +69,7 @@ function ChristmasIslandExperience() {
           <QuickWishCard />
 
           {/* Compact Festive Footer (slim on mobile!) */}
-          <footer className="pointer-events-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 rounded-xl border border-[#00A83F]/65 bg-[#082917]/90 px-3 py-1.5 text-center text-[10px] text-white/90 shadow-lg backdrop-blur-md sm:flex-col sm:rounded-2xl sm:px-4 sm:py-2 sm:text-[11px]">
+          <footer className="pointer-events-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 rounded-xl border border-[#00A83F]/65 bg-[#082917]/95 px-3 py-1.5 text-center text-[10px] text-white/90 shadow-lg sm:flex-col sm:rounded-2xl sm:px-4 sm:py-2 sm:text-[11px] sm:backdrop-blur-md">
             <div>
               <strong className="hidden text-white sm:inline">
                 {SITE_CONFIG.name} •{" "}
