@@ -2,6 +2,16 @@
 
 Christmas Island is an interactive 3D holiday web application created by Tervux Technologies. It presents a stylized snowy island environment in WebGL where visitors can explore the 3D scene and generate personalized Christmas greeting links to share with friends and family.
 
+## Preview
+
+### Interactive 3D Island View
+
+![Christmas Island 3D Environment](./docs/images/christmas-island-3d-view.jpg)
+
+### Personalized Greeting Generator & Countdown
+
+![Christmas Island Greeting Card](./docs/images/christmas-island-wish-card.jpg)
+
 ## Key Features
 
 - **Interactive 3D Island Environment**: Built with Three.js and React Three Fiber, loading a web-optimized Draco-compressed GLB scene (`web/public/models/Christmas_Island.glb`) with local Draco WASM decoders (`web/public/draco/`).
@@ -9,8 +19,8 @@ Christmas Island is an interactive 3D holiday web application created by Tervux 
 - **Personalized Greeting Links**: Visitors enter the recipient name (`to`) and sender name (`from`) to generate a shareable URL (`/?to=Amina&from=Juma`) with direct WhatsApp sharing and one-click link copying.
 - **Dynamic Host Domain Detection**: Generated share links automatically detect the active domain (`window.location.origin` in the browser and Vercel environment URLs during build), so links adapt automatically to any Vercel `.vercel.app` subdomain or custom domain without hardcoding.
 - **3D Gift Box Reveal**: Recipients opening a shared link are greeted with an interactive 3D gift box animation that opens with confetti to reveal the Christmas message and sender name.
-- **Mobile & Desktop Responsive**: Adaptive camera field-of-view and orbit distance on mobile viewports (`< 768px`) alongside compact UI cards and navigation controls.
-- **Synthesized Holiday Audio**: Lightweight Web Audio API chime playlist with play/mute and track-skip controls.
+- **Mobile & Desktop Responsive**: Adaptive camera field-of-view and orbit distance on mobile viewports (`< 768px`) alongside compact UI cards, navigation controls, and 60 FPS mobile GPU optimizations.
+- **Synthesized Holiday Audio**: Lightweight Web Audio API Jingle Bells chime loop enabled by default with a mute/unmute toggle.
 
 ## Tech Stack
 
@@ -24,6 +34,8 @@ Christmas Island is an interactive 3D holiday web application created by Tervux 
 
 ```text
 Christmass-3D-Island/
+├── docs/
+│   └── images/                 # Website preview screenshots for README
 ├── web/
 │   ├── public/
 │   │   ├── draco/              # Bundled Draco WASM/JS decoders
